@@ -1,0 +1,504 @@
+/*
+ * Booking + payment pages (book-appointment.html, make-payment.html).
+ * Builds on the theme in style.css: same brand blues, form inputs that mirror
+ * the contact page (.rts__contact__form), and the theme's .rts-btn buttons.
+ * Everything is scoped under .upt-flow so it can't affect other pages.
+ */
+.upt-flow .upt-card {
+  background: var(--rts-white);
+  border: 1px solid var(--rts-border);
+  border-radius: 10px;
+  padding: 40px;
+}
+@media (max-width: 575px) {
+  .upt-flow .upt-card { padding: 25px 18px; }
+}
+.upt-flow .upt-card + .upt-card { margin-top: 30px; }
+.upt-flow .card-title { font-size: 24px; margin-bottom: 8px; color: var(--rts-heading); }
+.upt-flow .card-desc { color: var(--rts-para); margin-bottom: 30px; }
+
+/* Inputs mirror .rts__contact__form .form__input */
+.upt-flow .form__input { margin-bottom: 20px; }
+.upt-flow .form__input label {
+  display: block;
+  color: var(--rts-heading);
+  font-size: 16px;
+  margin-bottom: 11px;
+  cursor: pointer;
+}
+.upt-flow .form__input input:not([type=checkbox]):not([type=file]),
+.upt-flow .form__input select,
+.upt-flow .form__input textarea {
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--rts-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--rts-white);
+  color: var(--rts-heading);
+  font-size: 16px;
+}
+.upt-flow .form__input select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23090f88' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  padding-right: 44px;
+}
+.upt-flow .form__input textarea { resize: vertical; height: 120px; }
+.upt-flow .form__input input:focus,
+.upt-flow .form__input select:focus,
+.upt-flow .form__input textarea:focus { border-color: var(--rts-heading); }
+.upt-flow .req { color: var(--color-danger); }
+
+.upt-flow .rts-btn { max-width: 100%; width: 100%; justify-content: center; border: none; }
+.upt-flow .rts-btn[disabled] { opacity: 0.65; cursor: wait; }
+.upt-flow .rts-btn.btn-whatsapp { background: var(--btn-color); color: var(--rts-white); }
+.upt-flow .rts-btn.btn-whatsapp:hover { background: #0a58ca; color: var(--rts-white); }
+.upt-flow .rts-btn.btn-border {
+  background: transparent;
+  border: 1px solid var(--rts-heading);
+  color: var(--rts-heading);
+  margin-top: 15px;
+}
+.upt-flow .rts-btn.btn-border:hover { background: var(--rts-heading); color: var(--rts-white); }
+
+/* Bank account card */
+.upt-flow .bank-panel {
+  background: var(--brand-blue-tint);
+  border: 1px solid rgba(0, 174, 239, 0.4);
+  border-radius: 10px;
+  padding: 10px 25px;
+  margin-bottom: 25px;
+}
+.upt-flow .bank-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(9, 15, 136, 0.1);
+}
+.upt-flow .bank-row:last-child { border-bottom: none; }
+.upt-flow .bank-label { color: var(--rts-para); font-size: 15px; }
+.upt-flow .bank-value { color: var(--rts-heading); font-weight: 700; text-align: right; }
+.upt-flow .acct-number { font-size: 22px; letter-spacing: 1px; color: var(--brand-blue-deep); }
+.upt-flow .copy-btn {
+  background: var(--brand-blue-deep);
+  color: var(--rts-white);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+.upt-flow .copy-btn:hover { background: var(--brand-blue-bright); }
+
+.upt-flow .locked-panel {
+  border: 1px dashed var(--rts-border);
+  background: var(--rts-white);
+  border-radius: 10px;
+  padding: 30px 20px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.upt-flow .locked-panel i { font-size: 28px; color: var(--brand-blue-bright); margin-bottom: 10px; }
+
+/* Receipt upload */
+.upt-flow .file-dropzone {
+  display: block;
+  border: 2px dashed rgba(9, 15, 136, 0.25);
+  border-radius: 10px;
+  padding: 25px 20px;
+  text-align: center;
+  background: var(--rts-white);
+  color: var(--rts-para);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.upt-flow .file-dropzone:hover { border-color: var(--brand-blue-bright); background: var(--brand-blue-tint); }
+.upt-flow .file-dropzone i { font-size: 26px; color: var(--brand-blue-deep); display: block; margin-bottom: 8px; }
+.upt-flow .file-dropzone input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upt-flow .file-preview { margin-top: 12px; font-weight: 600; color: var(--rts-heading); word-break: break-all; }
+.upt-flow .file-preview img { display: block; max-height: 160px; margin: 10px auto 0; border-radius: 6px; }
+
+/* Side panel + messages */
+.upt-flow .badge-ref {
+  display: inline-block;
+  background: var(--brand-blue-deep);
+  color: var(--rts-white);
+  font-weight: 700;
+  padding: 2px 12px;
+  border-radius: 6px;
+}
+.upt-flow .step-list { list-style: none; padding: 0; margin: 0; }
+.upt-flow .step-list li {
+  display: flex;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rts-border);
+  color: var(--rts-para);
+}
+.upt-flow .step-list li:last-child { border-bottom: none; }
+.upt-flow .step-list .num {
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-blue-tint);
+  color: var(--brand-blue-deep);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upt-flow .step-list strong { color: var(--rts-heading); display: block; }
+.upt-flow .notice {
+  background: var(--brand-blue-tint);
+  border-left: 4px solid var(--brand-blue-bright);
+  padding: 15px 18px;
+  border-radius: 6px;
+  color: var(--rts-heading);
+  margin-bottom: 20px;
+}
+.upt-flow .notice.error { background: #fef2f2; border-left-color: var(--color-danger); color: #7f1d1d; }
+.upt-flow .step-divider { margin-top: 35px; padding-top: 30px; border-top: 1px solid var(--rts-border); }
+.upt-flow .small-note { font-size: 14px; color: var(--rts-para); margin-top: 12px; }
+.upt-flow .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.upt-flow .hidden,
+.upt-flow.hidden { display: none !important; }
+@media (min-width: 992px) {
+  .upt-flow .sticky-side { position: sticky; top: 120px; }
+}
+
+/* Payment details modal */
+.upt-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 15px;
+  overflow-y: auto;
+}
+.upt-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 12, 102, 0.6);
+}
+.upt-modal__dialog {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  background: var(--rts-white);
+  border-radius: 10px;
+  padding: 40px;
+  margin: auto 0;
+  box-shadow: 0 25px 60px rgba(0, 12, 102, 0.3);
+  animation: uptModalIn 0.25s ease-out;
+  outline: none;
+}
+@media (max-width: 575px) {
+  .upt-modal { padding: 15px 10px; }
+  .upt-modal__dialog { padding: 30px 18px 25px; }
+}
+.upt-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: var(--brand-blue-tint);
+  color: var(--rts-heading);
+  font-size: 18px;
+  transition: var(--transition);
+}
+.upt-modal__close:hover { background: var(--rts-heading); color: var(--rts-white); }
+body.upt-modal-open { overflow: hidden; }
+@keyframes uptModalIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Keep theme headings proportionate inside cards and the modal */
+.upt-flow .upt-card .heading-title,
+.upt-flow .upt-modal__dialog .heading-title { font-size: 36px; line-height: 1.2; }
+@media (max-width: 575px) {
+  .upt-flow .upt-card .heading-title,
+  .upt-flow .upt-modal__dialog .heading-title { font-size: 28px; }
+}
+.upt-flow .rts-btn.btn-whatsapp,
+.upt-flow .rts-btn.btn-border { padding: 16px 32px; line-height: 24px; }
+
+/* Homepage "Book Appointment" section (index.html). Reuses the service cards. */
+.upt-home-booking .single-service {
+  display: flex;
+  flex-direction: column;
+}
+.upt-home-booking .single-service .content { flex: 1; }
+.upt-home-booking .upt-card-link { color: inherit; }
+/* Whole card is clickable */
+.upt-home-booking .upt-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.upt-booking-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  transition: var(--transition);
+}
+.upt-booking-card__price {
+  background: var(--brand-blue-tint);
+  color: var(--brand-blue-deep);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 30px;
+  transition: var(--transition);
+}
+.upt-booking-card__cta {
+  color: var(--brand-blue-deep);
+  font-weight: 600;
+  font-size: 15px;
+  transition: var(--transition);
+}
+.upt-booking-card__cta i { margin-left: 4px; font-size: 13px; }
+.upt-home-booking .single-service:hover .upt-booking-card__foot { border-top-color: rgba(255, 255, 255, 0.2); }
+.upt-home-booking .single-service:hover .upt-booking-card__price { background: var(--brand-blue-bright); color: var(--rts-white); }
+.upt-home-booking .single-service:hover .upt-booking-card__cta { color: var(--rts-white); }
+.upt-home-booking__cta {
+  margin-top: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.upt-home-booking__cta p { margin: 0; color: var(--rts-para); font-size: 17px; }
+.upt-booking-card__price,
+.upt-booking-card__cta { white-space: nowrap; }
+
+/* ===== Solar estimator + package tiers (book-appointment.html) ===== */
+.upt-section-follow { padding-top: 80px; }
+.upt-inline-link { color: var(--brand-blue-deep); font-weight: 600; text-decoration: underline; }
+.upt-estimator__intro { max-width: 720px; }
+.upt-flow .mb-50 { margin-bottom: 50px; }
+
+/* Package tier cards: same look as the theme's service cards */
+.upt-tier {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--rts-white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  transition: var(--transition);
+}
+.upt-tier:hover { border-color: var(--brand-blue-bright); box-shadow: 0 15px 35px -10px rgba(0, 12, 102, 0.15); }
+.upt-tier.is-selected { border: 2px solid var(--brand-blue-deep); }
+.upt-tier__icon i { font-size: 40px; color: var(--brand-blue-deep); }
+.upt-tier__size {
+  display: inline-block;
+  margin-top: 18px;
+  background: var(--brand-blue-tint);
+  color: var(--brand-blue-deep);
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 30px;
+  font-size: 15px;
+}
+.upt-tier__name { font-size: 24px; margin: 12px 0 18px; color: var(--rts-heading); }
+.upt-tier__specs, .upt-tier__uses { list-style: none; padding: 0; margin: 0; }
+.upt-tier__specs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rts-border);
+  font-size: 15px;
+}
+.upt-tier__specs span { color: var(--rts-para); }
+.upt-tier__specs strong { color: var(--rts-heading); text-align: right; }
+.upt-tier__uses { margin: 18px 0 24px; flex: 1; }
+.upt-tier__uses li { color: var(--rts-para); font-size: 15px; padding: 4px 0; }
+.upt-tier__uses i { color: var(--brand-blue-bright); margin-right: 6px; }
+.upt-flow .upt-tier .rts-btn.btn-border { margin-top: 0; }
+.upt-tier.is-selected .rts-btn.btn-border { background: var(--rts-heading); color: var(--rts-white); }
+
+/* Appliance list */
+.upt-appl-head,
+.upt-appl-row {
+  display: grid;
+  grid-template-columns: 1fr 150px 150px;
+  gap: 16px;
+  align-items: center;
+}
+.upt-appl-head {
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--rts-border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rts-para);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.upt-appl-row { padding: 12px 0; border-bottom: 1px solid var(--rts-border); transition: background 0.2s; }
+.upt-appl-row.is-active { background: var(--brand-blue-tint); margin: 0 -12px; padding: 12px; border-radius: 8px; }
+.upt-appl-name { color: var(--rts-heading); font-weight: 500; }
+.upt-appl-name span { display: block; font-size: 13px; color: var(--rts-para); font-weight: 400; }
+.upt-appl-qty { display: flex; align-items: center; border: 1px solid var(--rts-border); border-radius: 10px; overflow: hidden; background: var(--rts-white); }
+.upt-step {
+  width: 40px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  color: var(--brand-blue-deep);
+  font-size: 20px;
+  font-weight: 600;
+}
+.upt-step:hover { background: var(--brand-blue-tint); }
+.upt-appl-row input[type=number] {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  text-align: center;
+  font-weight: 600;
+  color: var(--rts-heading);
+  background: transparent;
+  -moz-appearance: textfield;
+}
+.upt-appl-row input[type=number]::-webkit-inner-spin-button,
+.upt-appl-row input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.upt-appl-hours { display: flex; align-items: center; gap: 8px; border: 1px solid var(--rts-border); border-radius: 10px; padding: 0 12px; height: 44px; background: var(--rts-white); }
+.upt-appl-hours span { font-size: 13px; color: var(--rts-para); white-space: nowrap; }
+.upt-appl-qty input:focus, .upt-appl-hours input:focus { outline: none; }
+.upt-appl-qty:focus-within, .upt-appl-hours:focus-within { border-color: var(--rts-heading); }
+@media (max-width: 575px) {
+  .upt-appl-head { display: none; }
+  .upt-appl-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .upt-appl-name { grid-column: 1 / -1; }
+}
+
+/* Result card */
+.upt-result__package {
+  background: var(--brand-blue-deep);
+  color: var(--rts-white);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+}
+.upt-result__package span { display: block; font-size: 14px; opacity: 0.8; }
+.upt-result__package strong { font-size: 22px; }
+.upt-result__list { list-style: none; padding: 0; margin: 0 0 25px; }
+.upt-result__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rts-border);
+  font-size: 15px;
+}
+.upt-result__list span { color: var(--rts-para); }
+.upt-result__list strong { color: var(--rts-heading); text-align: right; }
+#estFuelRow strong { color: #16a34a; }
+
+/* "Estimate attached" chip in the booking form */
+.upt-estimate-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--brand-blue-tint);
+  border: 1px solid rgba(0, 174, 239, 0.4);
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin-bottom: 25px;
+}
+.upt-estimate-chip > i { font-size: 22px; color: var(--brand-blue-deep); margin-top: 3px; }
+.upt-estimate-chip div { flex: 1; }
+.upt-estimate-chip span { display: block; font-size: 13px; color: var(--rts-para); }
+.upt-estimate-chip strong { color: var(--rts-heading); font-size: 15px; font-weight: 600; }
+.upt-estimate-chip button {
+  border: none;
+  background: transparent;
+  color: var(--color-danger);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.upt-tier__size { align-self: flex-start; }
+.upt-flow .upt-tier .rts-btn { box-sizing: border-box; white-space: normal; text-align: center; padding-left: 20px; padding-right: 20px; }
+
+/* Client-entered appliances in the estimator */
+.upt-custom-loads { margin-top: 30px; padding-top: 25px; border-top: 1px dashed rgba(9, 15, 136, 0.2); }
+.upt-custom-loads__title { font-size: 18px; margin-bottom: 6px; color: var(--rts-heading); }
+.upt-custom-loads__title span { font-size: 14px; font-weight: 400; color: var(--rts-para); }
+.upt-custom-loads__hint { font-size: 14px; color: var(--rts-para); margin-bottom: 10px; }
+.upt-appl-custom { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.upt-appl-custom .upt-custom-name {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rts-border);
+  border-radius: 10px;
+  color: var(--rts-heading);
+  background: var(--rts-white);
+  outline: none;
+}
+.upt-appl-custom .upt-custom-name:focus { border-color: var(--rts-heading); }
+.upt-custom-watts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  flex: 0 0 96px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--rts-border);
+  border-radius: 10px;
+  background: var(--rts-white);
+}
+.upt-custom-watts:focus-within { border-color: var(--rts-heading); }
+.upt-custom-watts input { width: 100%; min-width: 0; border: none; outline: none; text-align: right; font-weight: 600; color: var(--rts-heading); background: transparent; -moz-appearance: textfield; }
+.upt-custom-watts input::-webkit-inner-spin-button,
+.upt-custom-watts input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.upt-custom-watts span { font-size: 13px; color: var(--rts-para); }
+.upt-remove-appl {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--rts-para);
+}
+.upt-remove-appl:hover { background: #fef2f2; color: var(--color-danger); }
+.upt-add-appl {
+  margin-top: 14px;
+  border: 1px dashed var(--brand-blue-deep);
+  background: transparent;
+  color: var(--brand-blue-deep);
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 10px;
+  transition: var(--transition);
+}
+.upt-add-appl:hover { background: var(--brand-blue-tint); }
+.upt-add-appl i { margin-right: 6px; }
+@media (max-width: 575px) {
+  .upt-appl-custom { grid-column: 1 / -1; }
+}
