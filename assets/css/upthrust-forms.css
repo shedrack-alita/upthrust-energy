@@ -530,3 +530,46 @@ body.upt-modal-open { overflow: hidden; }
     grid-template-rows: auto;
   }
 }
+
+/* Company bank accounts in the payment popup */
+.upt-flow .bank-panel--summary { padding-top: 4px; padding-bottom: 4px; margin-bottom: 20px; }
+.upt-accounts-title { color: var(--rts-heading); font-weight: 600; margin-bottom: 12px; }
+.upt-accounts { display: grid; gap: 14px; margin-bottom: 25px; }
+.upt-account {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  border: 1.5px solid var(--rts-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--rts-white);
+  cursor: pointer;
+  transition: var(--transition);
+  margin: 0;
+}
+.upt-account:hover { border-color: var(--brand-blue-bright); }
+.upt-account.is-selected { border-color: var(--brand-blue-deep); background: var(--brand-blue-tint); }
+.upt-account__radio { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.upt-account__check {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border: 2px solid rgba(9, 15, 136, 0.35);
+  border-radius: 50%;
+  background: var(--rts-white);
+  transition: var(--transition);
+}
+.upt-account.is-selected .upt-account__check {
+  border-color: var(--brand-blue-deep);
+  box-shadow: inset 0 0 0 4px var(--rts-white);
+  background: var(--brand-blue-deep);
+}
+.upt-account__radio:focus-visible + .upt-account__check { outline: 2px solid var(--brand-blue-bright); outline-offset: 2px; }
+.upt-account__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.upt-account__bank { font-weight: 700; color: var(--rts-heading); font-size: 17px; }
+.upt-account__name { font-size: 14px; color: var(--rts-para); }
+.upt-account__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.upt-account__row .acct-number { font-weight: 700; }
+.upt-account__row .copy-btn { margin-left: 0; }

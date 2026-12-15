@@ -18,11 +18,11 @@
       uploadPreset: "upthrust_unsigned",
     },
 
-    bankDetails: {
-      accountName: "UPTHRUST RENEWABLE ENERGY NIG. LTD",
-      bankName: "ZENITH BANK PLC", // <-- replace with the real bank
-      accountNumber: "1234567890", // <-- replace with the real 10-digit NUBAN
-    },
+    // Company accounts shown in the payment popup (in this order)
+    bankAccounts: [
+      { bankName: "Zenith Bank", accountName: "Upthrust Renewable Nigerian Limited", accountNumber: "1228494017" },
+      { bankName: "Moniepoint MFB", accountName: "Upthrust Renewable Nigerian Limited", accountNumber: "5015306016" },
+    ],
 
     maxReceiptBytes: 5 * 1024 * 1024,
     allowedReceiptTypes: ["image/jpeg", "image/png", "image/webp", "application/pdf"],
@@ -390,9 +390,7 @@
       };
 
       // Bank details are only written into the page after Step 1 is completed.
-      $("acctName").textContent = UPTHRUST_CONFIG.bankDetails.accountName;
-      $("bankName").textContent = UPTHRUST_CONFIG.bankDetails.bankName;
-      $("acctNumber").textContent = UPTHRUST_CONFIG.bankDetails.accountNumber;
+      renderBankAccounts();
       $("amountDue").textContent = formatNaira(current.amount);
       $("narrationText").textContent = current.ref;
       $("displayPayRef").textContent = current.ref;
@@ -429,23 +427,65 @@
       if (current) openModal();
     });
 
-    var copyBtn = $("copyAcctBtn");
-    copyBtn.addEventListener("click", function () {
-      var num = UPTHRUST_CONFIG.bankDetails.accountNumber;
+    /* Company accounts: one selectable card each, with its own Copy button.
+       Bank details are only written into the page after Step 1 is completed. */
+    var accountsBox = $("bankAccounts");
+
+    function renderBankAccounts() {
+      if (accountsBox.childElementCount) return; // already rendered
+      UPTHRUST_CONFIG.bankAccounts.forEach(function (acct, i) {
+        var card = document.createElement("label");
+        card.className = "upt-account";
+        card.innerHTML =
+          '<input type="radio" name="paidAccount" class="upt-account__radio">' +
+          '<span class="upt-account__check" aria-hidden="true"></span>' +
+          '<span class="upt-account__body">' +
+          '<span class="upt-account__bank"></span>' +
+          '<span class="upt-account__name"></span>' +
+          '<span class="upt-account__row"><span class="acct-number"></span>' +
+          '<button type="button" class="copy-btn">Copy</button></span>' +
+          "</span>";
+        var radio = card.querySelector("input");
+        radio.value = String(i);
+        radio.setAttribute("aria-label", "I paid into " + acct.bankName + " " + acct.accountNumber);
+        card.querySelector(".upt-account__bank").textContent = acct.bankName;
+        card.querySelector(".upt-account__name").textContent = acct.accountName;
+        card.querySelector(".acct-number").textContent = acct.accountNumber;
+        var copyBtn = card.querySelector(".copy-btn");
+        copyBtn.addEventListener("click", function (e) {
+          e.preventDefault(); // don't toggle the radio when copying
+          copyText(acct.accountNumber, copyBtn);
+        });
+        radio.addEventListener("change", function () {
+          accountsBox.querySelectorAll(".upt-account").forEach(function (c) {
+            c.classList.toggle("is-selected", c.querySelector("input").checked);
+          });
+          statusBox.classList.add("hidden");
+        });
+        accountsBox.appendChild(card);
+      });
+    }
+
+    function copyText(text, btn) {
       var done = function () {
-        copyBtn.textContent = "Copied!";
+        btn.textContent = "Copied!";
         setTimeout(function () {
-          copyBtn.textContent = "Copy";
+          btn.textContent = "Copy";
         }, 2000);
       };
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(num).then(done, function () {
-          window.prompt("Copy the account number:", num);
+        navigator.clipboard.writeText(text).then(done, function () {
+          window.prompt("Copy the account number:", text);
         });
       } else {
-        window.prompt("Copy the account number:", num);
+        window.prompt("Copy the account number:", text);
       }
-    });
+    }
+
+    function selectedAccount() {
+      var checked = accountsBox.querySelector("input[name=paidAccount]:checked");
+      return checked ? UPTHRUST_CONFIG.bankAccounts[Number(checked.value)] : null;
+    }
 
     var input = $("receiptFile");
     var preview = $("filePreview");
@@ -487,6 +527,12 @@
         showNotice(statusBox, "Please complete Step 1 first.", true);
         return;
       }
+      var paidTo = selectedAccount();
+      if (!paidTo) {
+        showNotice(statusBox, "Please tick the account you paid into (Zenith Bank or Moniepoint).", true);
+        accountsBox.scrollIntoView({ block: "center" });
+        return;
+      }
       if (!receipt) {
         showNotice(statusBox, "Please select your payment receipt (image or PDF) before sending.", true);
         return;
@@ -516,7 +562,7 @@
         "*Payer Phone:* " + current.payerPhone,
         "*Paid For:* " + current.service,
         "*Amount Paid:* " + formatNaira(current.amount),
-        "*Bank Paid To:* " + UPTHRUST_CONFIG.bankDetails.bankName,
+        "*Paid Into:* " + paidTo.bankName + " " + paidTo.accountNumber + " (" + paidTo.accountName + ")",
         receiptLine,
       ];
       var message;
