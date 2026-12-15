@@ -502,3 +502,31 @@ body.upt-modal-open { overflow: hidden; }
 @media (max-width: 575px) {
   .upt-appl-custom { grid-column: 1 / -1; }
 }
+
+/* Booking section layout (book-appointment.html).
+   Desktop: form on the left, "How Booking Works" + "Head Office" on the right.
+   Phones/tablets: "How Booking Works" first, then the form, then "Head Office". */
+.upt-booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "form steps"
+    "form office";
+  grid-template-rows: auto 1fr;
+  column-gap: 30px;
+  row-gap: 30px;
+  align-items: start;
+}
+.upt-booking-layout__form { grid-area: form; }
+.upt-booking-layout__steps { grid-area: steps; }
+.upt-booking-layout__office { grid-area: office; }
+@media (max-width: 991px) {
+  .upt-booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "steps"
+      "form"
+      "office";
+    grid-template-rows: auto;
+  }
+}

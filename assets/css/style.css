@@ -14623,7 +14623,7 @@ textarea:focus-visible, input:focus-visible {
 }
 @media screen and (max-width: 575px) {
   .rts__main__header {
-    padding: 15px 30px;
+    padding: 15px 20px;
   }
 }
 .rts__main__header.is__sticky {
@@ -14643,7 +14643,7 @@ textarea:focus-visible, input:focus-visible {
 }
 @media screen and (max-width: 575px) {
   .rts__main__header.is__sticky {
-    padding: 15px 30px;
+    padding: 15px 20px;
   }
 }
 .rts__main__header.is__sticky.header-two {
@@ -14688,9 +14688,33 @@ textarea:focus-visible, input:focus-visible {
 .rts__main__header .main__right__btn .rts-btn.btn-primary {
   padding: 10px 32px;
 }
+/* Phones: show the same "Book Appointment" button as desktop (text + arrow),
+   sized down to sit beside the menu icon on every page */
 @media screen and (max-width: 575px) {
+  .rts__main__header .main__right {
+    gap: 14px;
+  }
   .rts__main__header .main__right__btn {
-    display: none;
+    display: block;
+  }
+  .rts__main__header .main__right__btn .rts-btn.btn-primary {
+    padding: 9px 16px;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+    gap: 6px;
+  }
+  .rts__main__header .main__right__btn .rts-btn.btn-primary i {
+    font-size: 12px;
+  }
+}
+@media screen and (max-width: 360px) {
+  .rts__main__header .main__right {
+    gap: 10px;
+  }
+  .rts__main__header .main__right__btn .rts-btn.btn-primary {
+    padding: 8px 12px;
+    font-size: 13px;
   }
 }
 .rts__main__header .main__menu__btn {
